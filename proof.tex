@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Inclination windows near relativistic evection},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}HIERARCHICAL TRIPLES \quad / \quad EVECTION}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\huge\bfseries\color{ink}Inclination windows near relativistic evection\par}
+\medskip
+{\large Xinglang Zhang \quad and \quad Zhiqing Cui}\par
+Independent Researcher \hfill Hong Kong University of Science and Technology
+\subt{1 \quad Does a stronger relativistic term always narrow the windows?}
+
+Consider a very eccentric inner binary torqued by a tertiary on a circular orbit. Its apsidal rotation can almost match the motion of the tertiary. Small departures from the orbital plane then see a periodic oscillator on the circulating side of the evection resonance. We ask how often this oscillator is unstable, sampling comparably many orbits in each decade of energy distance from the separatrix.
+
+In a frame corotating with angular speed one take orthogonal unit vectors $e_1,e_3$ pointing at the tertiary and along its orbital angular momentum. Our model is
+\[
+ \dot X=\frac{a^2}{|Y|^3}Y\times X+X\times e_3,\qquad
+ \dot Y=X_1 X\times e_1+Y\times e_3,\qquad
+ |X|=1,\quad X\cdot Y=0,\quad a>0.
+ \tag{1}
+\]
+Here $X$ is the eccentricity direction and $Y\ne0$ the scaled angular momentum. The coefficient of relativistic precession is $a^2$. We study this limiting equation itself. Its derivation and physical scope are on page 2.
+
+In the plane $X=(\cos\theta,\sin\theta,0)$, $Y=y e_3$, $y>0$, consider either root of
+\[
+ y+a^2/y+\tfrac12\cos^2\theta=2a+\tfrac12+\delta,\qquad \delta>0.
+\]
+The two branches are labelled $+$ for $y>a$ and $-$ for $y<a$. In each case the angle circulates, passing slowly through the neighborhood of a saddle as $\delta\downarrow0$.
+
+Let $U_\pm(a,\delta)$ be 1 if the linear tilt equations on page 2 have a Floquet multiplier of modulus greater than one over a circulation, and 0 otherwise. Define
+\[
+ P_\pm(a)=\lim_{H\to\infty}\frac1H\int_0^H U_\pm(a,e^{-h})\dd h .
+\]
+\textbf{Open question.} Is $P_+(a)$ strictly decreasing on $0<a<\infty$?
+
+We prove the limits exist and coincide, tend to one and zero at the respective ends, and equal about $0.09991537$ at $a=1$. Strict decrease would in particular imply positive logarithmic density at every finite strength. Individual narrow windows can be missed on a linear energy grid.
+
+\page{2 \quad Origin of the oscillator}
+Take the dimensionless inner-orbit-averaged equations of Klein and Hamilton [1, Eqs.~(2), (3), (7), (8)], with fixed circular outer orbit, test-particle quadrupole torque and GR alone. In nonrotating coordinates their variables $e,j$ satisfy $e\cdot j=0$, $|e|^2+|j|^2=1$ and
+\[
+ \frac{\dd j}{\dd\tau}=j\times\nabla_j\phi+e\times\nabla_e\phi,\qquad
+ \frac{\dd e}{\dd\tau}=j\times\nabla_e\phi+e\times\nabla_j\phi,
+\]
+\[
+ \phi=\frac34\left(1-2|e|^2-(j\cdot n)^2+5(e\cdot n)^2\right)
+              +\frac{\varepsilon_{\rm GR}}{|j|}
+\]
+up to constants. The unit direction $n$ rotates at frequency $N$ about $e_3$ in secular time $\tau$. Put $c=15/2$, $t=N\tau$, $j=cY/N$, $e=X$, $\varepsilon_{\rm GR}=c^2 a^2/N$ and rotate so $n=e_1$. At fixed $a$, the leading torque is $c X_1 X\times e_1$, and the relativistic term in $\dot X$ is $a^2Y\times X/|Y|^3$. The remaining vector-field errors are $O(N^{-2})$ on compact sets away from $Y=0$. This gives (1) as $N\to\infty$. Our long-time statements concern the limit taken first. They need not hold at fixed $N$ arbitrarily close to the separatrix.
+
+Direct differentiation in (1) preserves both constraints and
+$Y_3+\tfrac12 X_1^2+a^2/|Y|$. In the plane,
+\[
+ \dot\theta=a^2/y^2-1,\qquad \dot y=-\sin\theta\cos\theta.
+\]
+Linearizing at $\theta=0$, $y=a$ gives planar eigenvalues $\pm\sqrt{2/a}$. Let $e_\theta=(-\sin\theta,\cos\theta,0)$, take $\Delta X=q e_3$, $\Delta Y=-yqX+w e_\theta$ and linearize (1). These perturbations form an invariant two-dimensional subspace with
+\[
+ \boxed{\displaystyle\dot q=-\frac{a^2}{y^3}w,\qquad
+ \dot w=\left(\cos^2\theta+\frac{a^2}{y}\right)q .}
+ \tag{2}
+\]
+In the second equation the moving basis contributes $yq\dot\theta$ to the coefficient before simplification. The frequency at the saddle is $\Omega=\sqrt{1+1/a}$. The coefficients repeat every $\pi$ in $\theta$, so over $2\pi$ the transfer matrix is the square of a determinant-one matrix for a half turn. Instability is equivalent to the absolute trace for a half turn exceeding two. A Jordan block at equality does not count.
+\page{3 \quad A duality and a change of time}
+\textbf{Exact branch duality.} Take a plus orbit. Set $\xi=\Delta Y_1$, $\eta=\Delta Y_2/y$. Equation (1) gives $\dot\xi=y\eta$ and
+\[
+ \dot\eta=-\left(1+\cos^2\theta/y\right)\xi/y
+\]
+by eliminating $q$ with the constraint. The transformation
+\[
+ \theta_*=\pi-\theta,\quad y_*=a^2/y,\quad
+ \frac{\dd t_*}{\dd t}=a^2/y^2,\qquad
+ q_*=\xi,\quad w_*=-a^2\eta
+\]
+gives a minus orbit with its own solution of (2) by substitution. This nonsingular linear change of tilt variables repeats after a full turn. Thus $U_+=U_-$ pointwise even away from the separatrix.
+
+\subt{A symmetric time interval}
+Set $D=\sin^2\theta+2\delta$, $R=y/a$,
+$\kappa=\sqrt{(1+a)/2}$ and $p=w/(a\Omega)$. Then
+\[
+ R=e^{2b},\qquad \sinh b=\pm\sqrt{D/(8a)} .
+\]
+Place $s=0$ at $\theta=\pi/2$ and take $\dd t/\dd s=\sqrt{a/2}\,R$ on both branches. Thus $\dd\theta/\dd s=\mp\sqrt{D(1+D/(8a))}$. On $-L_\delta\le s\le L_\delta$ the tilt equations become
+\[
+ \frac{\dd}{\dd s}\binom q p =
+ A_\delta(s)\binom q p,\qquad
+ A_\delta(s)=\kappa\begin{pmatrix}
+ 0&-R^{-2}\\
+ (a+R\cos^2\theta)/(1+a)&0
+ \end{pmatrix},
+ \tag{3}
+\]
+\[
+ L_\delta=\int_0^{\pi/2}\frac{\dd\theta}{\sqrt{D(1+D/(8a))}}
+        =\tfrac12\log(1/\delta)+\ell(a)+o(1).
+\]
+For the last identity subtract $(\theta^2+2\delta)^{-1/2}$. The integrand difference is $O_a(\sqrt{\theta^2+2\delta})$ near zero by Taylor expansion, so its integral converges. The remaining integral is an inverse hyperbolic sine.
+
+The matrix $A_\delta$ is even. The choice of midpoint allows a single integration from zero to determine the instability fraction, with no subtraction of large orbital phases.
+\page{4 \quad From scattering to the logarithmic density}
+Let $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ and $B=\mathrm{diag}(1,-1)$. At $\delta=0$ write $A=A_0$ on the entire real line. For the plus branch the explicit formula is
+\[
+ A(s)=\kappa\begin{pmatrix}
+ 0&-\left(\dfrac{C-d}{C+d}\right)^2\\[3pt]
+ \dfrac{a+(C^2-1)/(C-d)^2}{1+a}&0
+ \end{pmatrix},\qquad
+ C=\cosh s,\quad d=(1+8a)^{-1/2}.
+ \tag{4}
+\]
+Indeed put $\cos\theta=\tanh x$ so that $\dd s/\dd x=1/\cosh b$ and
+$\sinh x=\sqrt{1+1/(8a)}\sinh s$. This gives $R=(C+d)/(C-d)$.
+
+Let $F_\delta$ solve (3) with $F_\delta(0)=I_2$, the identity, and put
+\[
+ M=\lim_{s\to\infty} e^{-\kappa Js} F_0(s),\qquad
+ r=M_{\cdot1}\cdot M_{\cdot2}
+   =\lim_{s\to\infty} F_0(s)_{\cdot1}\cdot F_0(s)_{\cdot2}.
+\]
+The rotation removed here is orthogonal and $A-\kappa J$ decays exponentially. More precisely, on $[0,L_\delta]$ one has $\|A_\delta-\kappa J\|\le C_a\sqrt D$. Extended by zero outside this interval, this difference tends in $L^1(0,\infty)$ to $A-\kappa J$. On compact intervals use continuous dependence. For the tail integrate $C_a\sqrt D\,\dd s\le C_a|\dd\theta|$, then let the starting point of the tail tend to infinity along the limiting orbit. The integral equation after rotation and Gronwall's inequality now give
+$F_\delta(L_\delta)=e^{\kappa J L_\delta} (M+o(1))$.
+
+By evenness and $B A_\delta B=-A_\delta$, the half-turn trace is
+\[
+ \mathrm{tr}(F_\delta B F_\delta^{-1} B)
+   =\mathrm{tr}\big(e^{2\kappa J L_\delta} S\big)+o(1),\qquad
+ S=M B M^{-1} B,
+\]
+with $F_\delta$ evaluated at $L_\delta$. Since $\det M=1$, direct multiplication gives
+$\|S\|_F^2=2+4r^2$. Thus the trace is
+\[
+ 2\sqrt{1+r^2}\cos(\kappa h+\varphi(a))+o(1),\qquad h=-\log\delta.
+\]
+\page{5 \quad A one-variable criterion and the strong limit}
+The logarithmic density is therefore
+\[
+ \boxed{\displaystyle P_+(a)=P_-(a)=\frac2\pi\arctan|r(a)| .}
+ \tag{5}
+\]
+Indeed remove small neighborhoods of the finitely many threshold phases in each period. The trace error cannot affect the indicator elsewhere for large $h$. Let the neighborhood lengths tend to zero. This also proves (5) if $r=0$, without excluding smaller windows of zero density.
+
+The minus-branch column product equals $-r$. In the normalized variables the change of page 3 at $s=0$ is $(q,p)\mapsto(-a\Omega p,a q/\Omega)$ and as $s\to\infty$ it tends to $-a$ times the identity. Both use the same $s$ since $\dd t_*/\dd t=R^{-2}$.
+
+\subt{Analyticity}
+The function $r$ is real analytic for $a>0$. In a small complex neighborhood of each such point (4) is analytic in the parameter, with $\|A-\kappa J\|\le C e^{-|s|}$ on the real axis. Choose the neighborhood so that $2|\operatorname{Im}\kappa|<1/2$. The integral equation for the rotated transfer has integrable coefficients uniformly there, giving a holomorphic limit by the convergent iterated integral expansion. Use the bilinear column product to extend $r$. The small-$a$ result below shows that zeros are isolated, if present.
+
+\subt{Exponential upper bound}
+For any fixed $0<\beta<\pi/2$,
+\[
+ |r(a)|\le C_\beta e^{-2\kappa\beta}\qquad(a\ \text{sufficiently large}).
+ \tag{6}
+\]
+Indeed for $s=t+iv$, $0\le v\le\beta$, one has $|\cosh s|\ge\cos\beta\cosh t$. Equation (4) then gives
+$\|A(t+iv)-\kappa J\|\le C_\beta\,\mathrm{sech}\,t$
+uniformly for large $a$, since $\kappa d$ is bounded. On each horizontal line the transfer from $-\infty$ to $\infty$, in variables rotated by $e^{-\kappa Jt}$, has bounded norm by Gronwall.
+
+At height zero this transfer is $S$ on page 4 by the same reflection argument. At height $\beta$ it is
+$e^{i\kappa J\beta} S e^{-i\kappa J\beta}$.
+Indeed deform on a finite rectangle by analyticity. The two vertical transfers converge to free transfers at fixed $a$ as the ends tend to infinity. The conjugating matrices commute with the real rotations.
+\page{6 \quad The weak limit and its inner region}
+Diagonalize $J$ in the unitary eigenbasis with columns $(1,\mp i)^T/\sqrt2$. The two off-diagonal entries of the real matrix $S$ in this basis have equal modulus $|r|$ by the determinant and Frobenius identities. One of them acquires a factor $e^{2\kappa\beta}$ under the conjugation on page 5. This proves (6). It gives no positive lower bound.
+
+\subt{Small positive $a$}
+We show that on the plus branch
+\[
+ \lim_{a\downarrow0}\sqrt a\, r(a)=\frac{\pi}{8},
+ \qquad P_+(a)=1-\frac{16}{\pi^2}\sqrt a+o(\sqrt a).
+ \tag{7}
+\]
+The time change from page 4 uses $x\ge0$. Put $v=e^{-2b}$, increasing from $v_0\sim2a$ to 1. Then
+\[
+ v=2a\cosh^2 x\,(1-v)^2,\qquad
+ v_x=2v\frac{1-v}{1+v}\tanh x .
+\]
+In these variables (3) reads
+\[
+ q_x=-A_1 p,\quad p_x=B_1 q,\qquad
+ A_1=\frac{2\kappa v^{5/2}}{1+v},\quad
+ B_1=\frac{2\kappa (av+\tanh^2 x)}{(1+a)(1+v)\sqrt v}.
+\]
+Use initial columns $(\sqrt a,0)$ and $(0,1)$. Their final dot product is the quantity on the left in (7) before taking the limit.
+
+Fix a small $\gamma>0$ and stop first at $x_\gamma$ with $v=\gamma$. Up to that point $v\asymp a\cosh^2 x$, so
+\[
+ \int_0^x A_1\,\dd x'\le C v(x)^{5/2},\qquad
+ \int_0^{x_\gamma} B_1(x)\int_0^x A_1(x')\,\dd x'\,\dd x\le C\gamma^2 .
+\]
+Here $B_1\le C/\sqrt v$ and integrals of $\cosh^m x$ up to $x$ are bounded by $C_m\cosh^m x$ for each fixed $m>0$. Also
+\[
+ \sqrt a\int_0^{x_\gamma} B_1\,\dd x
+   \longrightarrow \int_0^\infty\mathrm{sech}\,x\,\tanh^2 x\,\dd x=\frac\pi4
+\]
+by dominated convergence with majorant $C\,\mathrm{sech}\,x$.
+\page{7 \quad Matching to the outgoing oscillator}
+Inserting the integral equation for $q$ into that for $p$ gives a bounded inhomogeneous part and an operator of sup norm at most $C\gamma^2$. Thus $p$ is uniformly bounded for $\gamma$ small. At $v=\gamma$ the solutions have
+\[
+ q=q(0)+O(\gamma^{5/2}),\qquad
+ p=p(0)+q(0)\int_0^{x_\gamma}B_1\,\dd x+O(\gamma^2),
+\]
+where initial values refer to $x=0$.
+
+At any fixed $0<\gamma\le v\le 1-\eta<1$, the coefficients after division by $v_x$ converge uniformly as $a\to0$ to the system
+\[
+ q_v=-\frac{v^{3/2}}{\sqrt2(1-v)}p,\qquad
+ p_v=\frac{v^{-3/2}}{\sqrt2(1-v)}q .
+\]
+Two explicit solutions are
+\[
+ p_s=\frac{\sin(\sqrt2\operatorname{arctanh}\sqrt v)}{\sqrt{2v}},\qquad
+ p_c=\frac{\cos(\sqrt2\operatorname{arctanh}\sqrt v)}{\sqrt{2v}},\qquad
+ q_{s,c}=\sqrt2\,v^{3/2}(1-v)\,(p_{s,c})_v .
+\]
+Substitution verifies them and the determinant is constant and nonzero. At $v=\gamma$ the sine solution has $p_s=1+O(\gamma^2)$, $q_s=O(\gamma^{5/2})$. The fundamental matrix and its inverse are $O(\gamma^{-1/2})$. Thus in the limiting basis at $\gamma$, the coefficients of the two columns approach $(\pi/4,0)$ and $(1,0)$ up to $O(\gamma^{3/2})$ as $a\downarrow0$. At $v\uparrow1$ both basis solutions stay bounded and $q_s^2+p_s^2\to1/2$.
+
+To justify the last endpoint uniformly, for $v\ge 1-\eta\ge 3/4$ use $\tanh x=\sqrt{1-2a(1-v)^2/v}$. For all small $a$, the coefficient matrix in $v$ is a smooth numerator divided by $1-v$, with numerator at $v=1$ equal to $\kappa J$. Its symmetric part is bounded independently of $a$. Therefore integrating the derivative of the Gram matrix from $1-\eta$ to 1 changes it by at most $C\eta$ times its norm at $1-\eta$, by Gronwall.
+
+First take $a\downarrow0$ on the compact middle interval using continuous dependence, with the stated $O(\gamma^{3/2})$ errors in the two coefficients. Then let $\eta\downarrow0$ and $\gamma\downarrow0$. The limiting dot product is $(\pi/4)(1/2)$, proving (7). \hfill$\square$
+\page{8 \quad A certified interior benchmark}
+At $a=1$ the accompanying ball-arithmetic check gives
+\[
+ 0.15824817<r(1)<0.15824818,\qquad
+ 0.09991537<P_+(1)<0.09991538 .
+\]
+Here $\kappa=1$ and $d=1/3$. We give the truncation estimates to specify exactly what the finite computation certifies.
+
+\subt{Local steps}
+For each real center $s_0\ge0$, on $|s-s_0|\le1/4$ one has
+$\operatorname{Re}\cosh s\ge\cos(1/4)>0.96$. The upper off-diagonal entry in (4) has modulus at most one. For the lower entry use
+\[
+ \frac12\left(1+\frac{|C|^2+1}{(|C|-1/3)^2}\right)<4 ,
+\]
+which follows at $|C|=0.96$ and decreases thereafter. Thus $\|A\|_2\le4$. The fundamental matrix initialized to the identity at the center has norm at most $e<3$ on the disk by radial integration.
+
+With step $h_0=1/32$ the Taylor expansion through degree 25 incurs absolute error at most
+$3(4h_0)^{26}/(1-4h_0)$ per entry by Cauchy estimates. The checker forms the coefficients of $A$ by series arithmetic, uses
+\[
+ F_{n+1}=\frac1{n+1}\sum_{j=0}^n A_j F_{n-j}
+\]
+for the coefficients of the step matrix, and adds the truncation error before multiplying each step into the running product. It uses 160-bit ball arithmetic.
+
+\subt{Tail}
+For real $s\ge26$, direct subtraction in (4) gives
+$\|A-J\|_2\le 8 e^{-s}$ using $C\ge e^s/2$. Hence the remaining integrated perturbation is bounded by $D_*=8e^{-26}$. With columns $u,v$ at 26 the remaining error in the column product is bounded by
+\[
+ (e^{2D_*}-1)\,|u|\,|v|,
+\]
+by differentiating the dot product and bounding the two column norms by Gronwall. Outward interval evaluation of (5) finishes the benchmark. This computation covers a single value of $a$. The uniform analytic results were derived separately.
+\page{9 \quad Numerical comparison and prior work}
+\includegraphics[width=\linewidth]{windows.png}
+
+{\small Left, shading shows where the limiting trace exceeds two in absolute value. The circles come from direct half-turn integrations at finite energy gaps. Right, the curve is sampled from the limiting oscillator. Only the marked point carries a numerical certificate here.}
+
+For the plot we evaluated $\ell(a)=\log\!\sqrt8-\tfrac12\log(1+1/(8a))$ in page 3's formula. To see this, the elementary subtracted integral contributes $\log(\pi/\sqrt2)$ after removing $h/2$. The integral of $1/\sin\theta-1/\theta$ adds $\log(4/\pi)$. The remaining correction is $s-x$ at infinity from page 4. At $a=1$ the direct plus-branch trace is about $-2.00430$ at $h=28$ and $1.52807$ at $h=32$. A finite sweep gives no uniform sign control on the derivative of (5).
+
+\subt{Related primary work}
+[1] Y.~Y.~Klein and C.~Hamilton, \href{https://arxiv.org/abs/2606.19456v2}{arXiv:2606.19456v2}. Single averaging and changes of orbital elements at extreme eccentricity in hierarchical triples. The single-passage and statistical questions discussed in their Section 4 motivate studying the roles of phase and precession.
+
+[2] H.~G.~Bhaskar, G.~Li and D.~N.~C.~Lin, \href{https://arxiv.org/abs/2204.07282v3}{arXiv:2204.07282v3}, and H.~G.~Bhaskar, G.~Li and D.~Lin, \href{https://arxiv.org/abs/2303.12539v2}{arXiv:2303.12539v2}. Evection, inclined configurations and resonant evolution of compact binaries in disks.
+
+[3] R.~Martínez and A.~Samà, \href{https://www.maia.ub.edu/dsg/2007/0718martinez.pdf}{Asymptotic behaviour of the stability parameter for a family of singular-limit Hill's equation}, Theorem 1. A related logarithmically oscillating stability trace for a different family, with applications to vertical stability of homographic motions.
+
+Our particular question about monotonicity of the logarithmic fraction for (1) does not appear in these sources. This density concerns a one-parameter family of linear tilt problems and is not a population model for merger rates.
+\end{document}
